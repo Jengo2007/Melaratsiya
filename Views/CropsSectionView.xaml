@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Melaratsiya.Views.CropsSectionView">
+
+    <VerticalStackLayout Spacing="14">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="ТАҲЛИЛИ АГРОНОМӢ" FontSize="10" FontAttributes="Bold" CharacterSpacing="1.2" TextColor="#236b50" />
+            <Label Text="Зироатҳо" FontSize="20" FontAttributes="Bold" TextColor="#18352c" />
+            <Label Text="Меъёрҳои сатҳи об ва шӯршавӣ барои зироатҳои кишоварзӣ." FontSize="12" TextColor="#718078" />
+        </VerticalStackLayout>
+
+        <Border BackgroundColor="White" Stroke="#e3ebe6" StrokeThickness="1" Padding="18">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Иловаи зироат / қитъа" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
+
+                <Grid x:Name="CropFormGrid" ColumnDefinitions="*,*" ColumnSpacing="14" RowSpacing="14">
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="6">
+                        <Label Text="Номи зироат *" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="CropNameEntry" Placeholder="Масалан: Пахта" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6">
+                        <Label Text="Масоҳат (га)" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="CropAreaEntry" Placeholder="12.5" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="6">
+                        <Label Text="Чуқурии бехатари об (м)" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="CropSafeDepthEntry" Placeholder="2.00" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6">
+                        <Label Text="Ҳолати зироат" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="CropStatusEntry" Placeholder="Хуб / Мӯътадил" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="8">
+                        <Label Text="Сурати зироат" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Grid ColumnDefinitions="110,*" ColumnSpacing="12" VerticalOptions="Center">
+                            <Border Grid.Column="0"
+                                    BackgroundColor="#e9f4ed"
+                                    Stroke="#dce6e0"
+                                    StrokeThickness="1"
+                                    Padding="0"
+                                    WidthRequest="110"
+                                    HeightRequest="110"
+                                    HorizontalOptions="Fill"
+                                    VerticalOptions="Fill">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="14" />
+                                </Border.StrokeShape>
+                                <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+                                    <Label x:Name="PreviewPlaceholderIcon"
+                                           Text="🌾"
+                                           FontSize="32"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                    <Image x:Name="CropPreviewImage"
+                                           Aspect="AspectFill"
+                                           HorizontalOptions="Fill"
+                                           VerticalOptions="Fill"
+                                           IsVisible="False" />
+                                </Grid>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                <Label x:Name="SelectedPhotoNameLabel"
+                                       Text="Сурат интихоб нашудааст"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#18352c"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Text="Сурат дар тамоми доираи чаҳорчӯба ҷойгир мешавад."
+                                       FontSize="11"
+                                       TextColor="#718078" />
+                                <Button Text="📷 Интихоби сурат"
+                                        BackgroundColor="#edf3ef"
+                                        TextColor="#174b3b"
+                                        FontAttributes="Bold"
+                                        FontSize="12"
+                                        CornerRadius="10"
+                                        HeightRequest="38"
+                                        HorizontalOptions="Start"
+                                        Padding="14,0"
+                                        Clicked="OnPickPhotoClicked" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Button Text="✓  Сабти зироат" BackgroundColor="#174b3b" TextColor="White" FontAttributes="Bold" FontSize="13" CornerRadius="10" HeightRequest="46" Clicked="OnSaveClicked" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="White" Stroke="#e3ebe6" StrokeThickness="1" Padding="18">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Рӯйхати зироатҳо" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
+                <VerticalStackLayout x:Name="RowsContainer" Spacing="0" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>

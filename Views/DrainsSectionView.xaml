@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Melaratsiya.Views.DrainsSectionView">
+
+    <VerticalStackLayout Spacing="14">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="ИНФРАСОХТОР" FontSize="10" FontAttributes="Bold" CharacterSpacing="1.2" TextColor="#236b50" />
+            <Label Text="Заҳкашҳо" FontSize="20" FontAttributes="Bold" TextColor="#18352c" />
+            <Label Text="Бақайдгирӣ ва назорати ҳолати шабакаи заҳбуру заҳкаш." FontSize="12" TextColor="#718078" />
+        </VerticalStackLayout>
+
+        <Border BackgroundColor="White" Stroke="#e3ebe6" StrokeThickness="1" Padding="18">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Иловаи заҳкаш" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
+
+                <Grid x:Name="DrainFormGrid" ColumnDefinitions="*,*" ColumnSpacing="14" RowSpacing="14">
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="6">
+                        <Label Text="Ном / рақами заҳкаш *" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="DrainNameEntry" Placeholder="ЗК-12" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6">
+                        <Label Text="Навъи заҳкаш" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Picker x:Name="DrainTypePicker" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c">
+                                <Picker.Items>
+                                    <x:String>Кушода</x:String>
+                                    <x:String>Пӯшида</x:String>
+                                    <x:String>Амудӣ</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="6">
+                        <Label Text="Дарозӣ (м) *" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="DrainLengthEntry" Placeholder="1250" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6">
+                        <Label Text="Умқ (м)" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="DrainDepthEntry" Placeholder="2.8" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="6">
+                        <Label Text="Ҳолат" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Picker x:Name="DrainConditionPicker" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c">
+                                <Picker.Items>
+                                    <x:String>Хуб</x:String>
+                                    <x:String>Таъмирталаб</x:String>
+                                    <x:String>Корношоям</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="6">
+                        <Label Text="Ҷойгиршавӣ" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Entry x:Name="DrainLocationEntry" Placeholder="Қитъаи №4" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Геолокатсияи заҳкаш" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                    <Border BackgroundColor="#f4f8f5" Stroke="#dce6e0" StrokeThickness="1" Padding="10">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                            <Label x:Name="DrainLocationCoordsLabel"
+                                   Text="Координатаҳо гирифта нашудаанд"
+                                   FontSize="12"
+                                   TextColor="#43574d"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="TailTruncation" />
+                            <Button Grid.Column="1"
+                                    Text="📍 Гирифтани ҷой"
+                                    BackgroundColor="#edf3ef"
+                                    TextColor="#174b3b"
+                                    FontAttributes="Bold"
+                                    FontSize="11"
+                                    CornerRadius="8"
+                                    HeightRequest="34"
+                                    Padding="10,0"
+                                    Clicked="OnGetLocationClicked" />
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+
+                <Button Text="✓  Сабти заҳкаш" BackgroundColor="#174b3b" TextColor="White" FontAttributes="Bold" FontSize="13" CornerRadius="10" HeightRequest="46" Clicked="OnSaveClicked" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Border BackgroundColor="White" Stroke="#e3ebe6" StrokeThickness="1" Padding="18">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Рӯйхати заҳкашҳо" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
+                <VerticalStackLayout x:Name="RowsContainer" Spacing="0" />
+            </VerticalStackLayout>
+        </Border>
+    </VerticalStackLayout>
+</ContentView>
