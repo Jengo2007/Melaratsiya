@@ -1,8 +1,15 @@
-﻿namespace Melaratsiya.Views;
+﻿using System.Globalization;
+
+namespace Melaratsiya.Views;
 
 public partial class CropsSectionView : ContentView
 {
-    public record CropItem(int Id, string Name, string Area, string SafeDepth, string Status, string ImagePath = "");
+    public record CropItem(
+        int Id,
+        string Name,
+        string SaltTolerance,
+        string Info,
+        string ImagePath = "");
 
     public event Action<CropItem>? RecordAdded;
     public event Func<CropItem, Task>? DeleteRequested;
@@ -12,6 +19,12 @@ public partial class CropsSectionView : ContentView
     public CropsSectionView()
     {
         InitializeComponent();
+    }
+
+    public void ClearSessionPreview()
+    {
+        RowsContainer.Children.Clear();
+        LastCropCard.IsVisible = false;
     }
 
     public void ApplyResponsive(bool isWide)
@@ -32,7 +45,7 @@ public partial class CropsSectionView : ContentView
             {
                 int r = Grid.GetRow(child);
                 int c = Grid.GetColumn(child);
-                if (r == 2)
+                if (r is 1 or 2)
                 {
                     Grid.SetColumn(child, 0);
                     Grid.SetColumnSpan(child, 2);
@@ -62,7 +75,8 @@ public partial class CropsSectionView : ContentView
     public void RenderRows(IEnumerable<CropItem> items)
     {
         RowsContainer.Children.Clear();
-        var list = items.Reverse().ToList();
+        var list = items.Reverse().Take(1).ToList();
+        LastCropCard.IsVisible = list.Count > 0;
 
         for (int i = 0; i < list.Count; i++)
         {
@@ -73,7 +87,6 @@ public partial class CropsSectionView : ContentView
                 {
                     new ColumnDefinition(GridLength.Auto),
                     new ColumnDefinition(GridLength.Star),
-                    new ColumnDefinition(GridLength.Auto),
                     new ColumnDefinition(GridLength.Auto),
                     new ColumnDefinition(GridLength.Auto)
                 },
@@ -136,22 +149,16 @@ public partial class CropsSectionView : ContentView
             });
             infoStack.Children.Add(new Label
             {
-                Text = item.Area == "—" ? item.Status : $"{item.Area} га · {item.Status}",
+                Text = string.IsNullOrWhiteSpace(item.Info) ? "—" : item.Info,
                 FontSize = 11,
-                TextColor = Color.FromArgb("#718078")
+                TextColor = Color.FromArgb("#718078"),
+                LineBreakMode = LineBreakMode.TailTruncation
             });
 
-            var depthLbl = new Label
+            string ecText = FormatEcBadge(item.SaltTolerance);
+            var saltLbl = new Label
             {
-                Text = item.SafeDepth == "—" ? "—" : $"Об ≥ {item.SafeDepth} м",
-                FontSize = 11,
-                TextColor = Color.FromArgb("#236b50"),
-                VerticalOptions = LayoutOptions.Center
-            };
-
-            var statusLbl = new Label
-            {
-                Text = item.Status,
+                Text = ecText,
                 FontSize = 11,
                 TextColor = Color.FromArgb("#27704f"),
                 VerticalOptions = LayoutOptions.Center
@@ -177,21 +184,30 @@ public partial class CropsSectionView : ContentView
 
             Grid.SetColumn(thumbView, 0);
             Grid.SetColumn(infoStack, 1);
-            Grid.SetColumn(depthLbl, 2);
-            Grid.SetColumn(statusLbl, 3);
-            Grid.SetColumn(delBtn, 4);
+            Grid.SetColumn(saltLbl, 2);
+            Grid.SetColumn(delBtn, 3);
 
             grid.Children.Add(thumbView);
             grid.Children.Add(infoStack);
-            grid.Children.Add(depthLbl);
-            grid.Children.Add(statusLbl);
+            grid.Children.Add(saltLbl);
             grid.Children.Add(delBtn);
 
             RowsContainer.Children.Add(grid);
-
-            if (i < list.Count - 1)
-                RowsContainer.Children.Add(new BoxView { HeightRequest = 1, BackgroundColor = Color.FromArgb("#e3ebe6") });
         }
+    }
+
+    private static string FormatEcBadge(string rawValue)
+    {
+        if (string.IsNullOrWhiteSpace(rawValue))
+            return "—";
+
+        if (rawValue.Contains("dS/m", StringComparison.OrdinalIgnoreCase))
+            return rawValue;
+
+        if (double.TryParse(rawValue.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
+            return $"EC ≤ {val.ToString("0.0", CultureInfo.InvariantCulture)} dS/m";
+
+        return rawValue;
     }
 
     private async void OnPickPhotoClicked(object? sender, EventArgs e)
@@ -234,9 +250,8 @@ public partial class CropsSectionView : ContentView
     private async void OnSaveClicked(object? sender, EventArgs e)
     {
         string name = CropNameEntry.Text?.Trim() ?? string.Empty;
-        string area = CropAreaEntry.Text?.Trim() ?? string.Empty;
-        string safeDepth = CropSafeDepthEntry.Text?.Trim() ?? string.Empty;
-        string status = CropStatusEntry.Text?.Trim() ?? string.Empty;
+        string saltTolerance = CropSaltToleranceEntry.Text?.Trim() ?? string.Empty;
+        string info = CropInfoEditor.Text?.Trim() ?? string.Empty;
 
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -247,15 +262,13 @@ public partial class CropsSectionView : ContentView
         var record = new CropItem(
             0,
             name,
-            string.IsNullOrWhiteSpace(area) ? "—" : area,
-            string.IsNullOrWhiteSpace(safeDepth) ? "—" : safeDepth,
-            string.IsNullOrWhiteSpace(status) ? "Хуб" : status,
+            saltTolerance,
+            info,
             _selectedImagePath);
 
         CropNameEntry.Text = string.Empty;
-        CropAreaEntry.Text = string.Empty;
-        CropSafeDepthEntry.Text = string.Empty;
-        CropStatusEntry.Text = string.Empty;
+        CropSaltToleranceEntry.Text = string.Empty;
+        CropInfoEditor.Text = string.Empty;
 
         _selectedImagePath = string.Empty;
         SelectedPhotoNameLabel.Text = "Сурат интихоб нашудааст";

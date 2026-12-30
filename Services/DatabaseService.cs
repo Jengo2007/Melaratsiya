@@ -86,6 +86,7 @@ public class DatabaseService
             ? await _database!.InsertAsync(item)
             : await _database!.UpdateAsync(item);
     }
+
     public async Task<int> DeleteCropAsync(CropInfo item)
     {
         await InitAsync();
@@ -98,12 +99,17 @@ public class DatabaseService
         await InitAsync();
         await _database!.DeleteAllAsync<WaterMeasurement>();
         await _database!.DeleteAllAsync<DrainRecord>();
+        await _database!.DeleteAllAsync<CropInfo>();
     }
 
-    // --- Заполнение демонстрационных данных (для показа заказчику) ---
-    public async Task SeedDemoDataAsync()
+    // --- Заполнение демонстрационных данных (только 1 раз или при force = true) ---
+    public async Task SeedDemoDataAsync(bool force = false)
     {
         await InitAsync();
+
+        const string seededKey = "melaratsiya_demo_seeded_v1";
+        if (!force && Preferences.Default.Get(seededKey, false))
+            return;
 
         var existingWater = await _database!.Table<WaterMeasurement>().CountAsync();
         if (existingWater == 0)
@@ -200,5 +206,6 @@ public class DatabaseService
             await _database.InsertAllAsync(demoCrops);
         }
 
+        Preferences.Default.Set(seededKey, true);
     }
 }

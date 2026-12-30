@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Melaratsiya.Services;
 
 namespace Melaratsiya.Views;
 
@@ -26,6 +27,12 @@ public partial class DrainsSectionView : ContentView
         InitializeComponent();
         if (DrainTypePicker.Items.Count > 0) DrainTypePicker.SelectedIndex = 0;
         if (DrainConditionPicker.Items.Count > 0) DrainConditionPicker.SelectedIndex = 0;
+    }
+
+    public void ClearSessionPreview()
+    {
+        RowsContainer.Children.Clear();
+        LastDrainCard.IsVisible = false;
     }
 
     public void ApplyResponsive(bool isWide)
@@ -66,7 +73,8 @@ public partial class DrainsSectionView : ContentView
     public void RenderRows(IEnumerable<DrainItem> items)
     {
         RowsContainer.Children.Clear();
-        var list = items.Reverse().ToList();
+        var list = items.Reverse().Take(1).ToList();
+        LastDrainCard.IsVisible = list.Count > 0;
 
         for (int i = 0; i < list.Count; i++)
         {
@@ -93,6 +101,16 @@ public partial class DrainsSectionView : ContentView
                 FontAttributes = FontAttributes.Bold,
                 TextColor = Color.FromArgb("#18352c")
             });
+
+            if (!string.IsNullOrWhiteSpace(item.Location))
+            {
+                nameStack.Children.Add(new Label
+                {
+                    Text = item.Location,
+                    FontSize = 10,
+                    TextColor = Color.FromArgb("#718078")
+                });
+            }
 
             if (item.Latitude.HasValue && item.Longitude.HasValue)
             {
@@ -167,16 +185,65 @@ public partial class DrainsSectionView : ContentView
             grid.Children.Add(delBtn);
 
             RowsContainer.Children.Add(grid);
-
-            if (i < list.Count - 1)
-                RowsContainer.Children.Add(new BoxView { HeightRequest = 1, BackgroundColor = Color.FromArgb("#e3ebe6") });
         }
+    }
+
+    private Page? GetHostPage() => Application.Current?.Windows.FirstOrDefault()?.Page;
+
+    private void SetCoordinates(double lat, double lon)
+    {
+        _latitude = lat;
+        _longitude = lon;
+        DrainLocationCoordsLabel.Text =
+            $"📍 {lat.ToString("0.00000", CultureInfo.InvariantCulture)}, {lon.ToString("0.00000", CultureInfo.InvariantCulture)}";
+    }
+
+    private async void OnPickOnMapClicked(object? sender, EventArgs e)
+    {
+        var hostPage = GetHostPage();
+        if (hostPage is null)
+            return;
+
+        var pickerPage = new MapPickerPage(_latitude, _longitude);
+        await hostPage.Navigation.PushModalAsync(pickerPage);
+        var coords = await pickerPage.WaitForResultAsync();
+
+        if (coords.HasValue)
+            SetCoordinates(coords.Value.Lat, coords.Value.Lon);
     }
 
     private async void OnGetLocationClicked(object? sender, EventArgs e)
     {
+        var hostPage = GetHostPage();
+
         try
         {
+            var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+            if (status != PermissionStatus.Granted)
+                status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+
+            if (status != PermissionStatus.Granted)
+            {
+                DrainLocationCoordsLabel.Text = "Иҷозати GPS дода нашуд";
+                if (hostPage is not null)
+                    await hostPage.DisplayAlertAsync("Геолокатсия", "Барои муайян кардани ҷойгиршавӣ иҷозати GPS-ро диҳед.", "Хуб");
+                return;
+            }
+
+            if (!await DeviceLocationHelper.IsLocationEnabledAsync())
+            {
+                bool openSettings = hostPage is not null && await hostPage.DisplayAlertAsync(
+                    "GPS хомӯш аст",
+                    "Геолокатсияи телефон хомӯш аст. Танзимотро кушода GPS-ро фаъол мекунед?",
+                    "Кушодан",
+                    "Бекор");
+
+                if (openSettings)
+                    await DeviceLocationHelper.OpenLocationSettingsAsync();
+
+                return;
+            }
+
             DrainLocationCoordsLabel.Text = "Муайян кардани ҷойгиршавӣ...";
             var request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
             var location = await Geolocation.Default.GetLocationAsync(request) ?? await Geolocation.Default.GetLastKnownLocationAsync();
@@ -184,18 +251,18 @@ public partial class DrainsSectionView : ContentView
             if (location is null)
             {
                 DrainLocationCoordsLabel.Text = "Координата ёфт нашуд";
-                await (Application.Current?.Windows.FirstOrDefault()?.Page?.DisplayAlertAsync("Геолокатсия", "GPS ё ҷойгиршавии дастгоҳ дастрас нест.", "Хуб") ?? Task.CompletedTask);
+                if (hostPage is not null)
+                    await hostPage.DisplayAlertAsync("Геолокатсия", "GPS ё ҷойгиршавии дастгоҳ дастрас нест.", "Хуб");
                 return;
             }
 
-            _latitude = location.Latitude;
-            _longitude = location.Longitude;
-            DrainLocationCoordsLabel.Text = $"📍 {_latitude.Value.ToString("0.00000", CultureInfo.InvariantCulture)}, {_longitude.Value.ToString("0.00000", CultureInfo.InvariantCulture)}";
+            SetCoordinates(location.Latitude, location.Longitude);
         }
         catch (Exception ex)
         {
             DrainLocationCoordsLabel.Text = "Координатаҳо гирифта нашудаанд";
-            await (Application.Current?.Windows.FirstOrDefault()?.Page?.DisplayAlertAsync("Хатогии геолокатсия", ex.Message, "Хуб") ?? Task.CompletedTask);
+            if (hostPage is not null)
+                await hostPage.DisplayAlertAsync("Хатогии геолокатсия", ex.Message, "Хуб");
         }
     }
 
@@ -210,7 +277,9 @@ public partial class DrainsSectionView : ContentView
 
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(length))
         {
-            await (Application.Current?.Windows.FirstOrDefault()?.Page?.DisplayAlertAsync("Маълумот нопурра аст", "Ном/рақами заҳкаш ва дарозиро ворид кунед.", "Хуб") ?? Task.CompletedTask);
+            var hostPage = GetHostPage();
+            if (hostPage is not null)
+                await hostPage.DisplayAlertAsync("Маълумот нопурра аст", "Ном/рақами заҳкаш ва дарозиро ворид кунед.", "Хуб");
             return;
         }
 

@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using Melaratsiya.Services;
 
 namespace Melaratsiya.Views;
 
@@ -25,6 +26,13 @@ public partial class WaterSectionView : ContentView
     public WaterSectionView()
     {
         InitializeComponent();
+    }
+
+    public void ClearSessionPreview()
+    {
+        RowsContainer.Children.Clear();
+        if (RowsContainer.Parent is Border card)
+            card.IsVisible = false;
     }
 
     public void SetCrops(IEnumerable<string> cropNames)
@@ -89,7 +97,10 @@ public partial class WaterSectionView : ContentView
     public void RenderRows(IEnumerable<WaterItem> items)
     {
         RowsContainer.Children.Clear();
-        var list = items.Reverse().ToList();
+        var list = items.Reverse().Take(1).ToList();
+
+        if (RowsContainer.Parent is Border card)
+            card.IsVisible = list.Count > 0;
 
         for (int i = 0; i < list.Count; i++)
         {
@@ -183,16 +194,65 @@ public partial class WaterSectionView : ContentView
             grid.Children.Add(delBtn);
 
             RowsContainer.Children.Add(grid);
-
-            if (i < list.Count - 1)
-                RowsContainer.Children.Add(new BoxView { HeightRequest = 1, BackgroundColor = Color.FromArgb("#e3ebe6") });
         }
+    }
+
+    private Page? GetHostPage() => Application.Current?.Windows.FirstOrDefault()?.Page;
+
+    private void SetCoordinates(double lat, double lon)
+    {
+        _latitude = lat;
+        _longitude = lon;
+        WaterLocationCoordsLabel.Text =
+            $"📍 {lat.ToString("0.00000", CultureInfo.InvariantCulture)}, {lon.ToString("0.00000", CultureInfo.InvariantCulture)}";
+    }
+
+    private async void OnPickOnMapClicked(object? sender, EventArgs e)
+    {
+        var hostPage = GetHostPage();
+        if (hostPage is null)
+            return;
+
+        var pickerPage = new MapPickerPage(_latitude, _longitude);
+        await hostPage.Navigation.PushModalAsync(pickerPage);
+        var coords = await pickerPage.WaitForResultAsync();
+
+        if (coords.HasValue)
+            SetCoordinates(coords.Value.Lat, coords.Value.Lon);
     }
 
     private async void OnGetLocationClicked(object? sender, EventArgs e)
     {
+        var hostPage = GetHostPage();
+
         try
         {
+            var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+            if (status != PermissionStatus.Granted)
+                status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+
+            if (status != PermissionStatus.Granted)
+            {
+                WaterLocationCoordsLabel.Text = "Иҷозати GPS дода нашуд";
+                if (hostPage is not null)
+                    await hostPage.DisplayAlertAsync("Геолокатсия", "Барои муайян кардани ҷойгиршавӣ иҷозати GPS-ро диҳед.", "Хуб");
+                return;
+            }
+
+            if (!await DeviceLocationHelper.IsLocationEnabledAsync())
+            {
+                bool openSettings = hostPage is not null && await hostPage.DisplayAlertAsync(
+                    "GPS хомӯш аст",
+                    "Геолокатсияи телефон хомӯш аст. Танзимотро кушода GPS-ро фаъол мекунед?",
+                    "Кушодан",
+                    "Бекор");
+
+                if (openSettings)
+                    await DeviceLocationHelper.OpenLocationSettingsAsync();
+
+                return;
+            }
+
             WaterLocationCoordsLabel.Text = "Муайян кардани ҷойгиршавӣ...";
             var request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
             var location = await Geolocation.Default.GetLocationAsync(request) ?? await Geolocation.Default.GetLastKnownLocationAsync();
@@ -200,18 +260,18 @@ public partial class WaterSectionView : ContentView
             if (location is null)
             {
                 WaterLocationCoordsLabel.Text = "Координата ёфт нашуд";
-                await (Application.Current?.Windows.FirstOrDefault()?.Page?.DisplayAlertAsync("Геолокатсия", "GPS ё ҷойгиршавии дастгоҳ дастрас нест.", "Хуб") ?? Task.CompletedTask);
+                if (hostPage is not null)
+                    await hostPage.DisplayAlertAsync("Геолокатсия", "GPS ё ҷойгиршавии дастгоҳ дастрас нест.", "Хуб");
                 return;
             }
 
-            _latitude = location.Latitude;
-            _longitude = location.Longitude;
-            WaterLocationCoordsLabel.Text = $"📍 {_latitude.Value.ToString("0.00000", CultureInfo.InvariantCulture)}, {_longitude.Value.ToString("0.00000", CultureInfo.InvariantCulture)}";
+            SetCoordinates(location.Latitude, location.Longitude);
         }
         catch (Exception ex)
         {
             WaterLocationCoordsLabel.Text = "Координатаҳо гирифта нашудаанд";
-            await (Application.Current?.Windows.FirstOrDefault()?.Page?.DisplayAlertAsync("Хатогии геолокатсия", ex.Message, "Хуб") ?? Task.CompletedTask);
+            if (hostPage is not null)
+                await hostPage.DisplayAlertAsync("Хатогии геолокатсия", ex.Message, "Хуб");
         }
     }
 
@@ -226,7 +286,9 @@ public partial class WaterSectionView : ContentView
 
         if (string.IsNullOrWhiteSpace(well) || string.IsNullOrWhiteSpace(depth))
         {
-            await (Application.Current?.Windows.FirstOrDefault()?.Page?.DisplayAlertAsync("Маълумот нопурра аст", "Рақами чоҳ ва чуқурии обро ворид кунед.", "Хуб") ?? Task.CompletedTask);
+            var hostPage = GetHostPage();
+            if (hostPage is not null)
+                await hostPage.DisplayAlertAsync("Маълумот нопурра аст", "Рақами чоҳ ва чуқурии обро ворид кунед.", "Хуб");
             return;
         }
 

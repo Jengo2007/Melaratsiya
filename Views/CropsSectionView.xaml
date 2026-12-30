@@ -7,7 +7,7 @@
         <VerticalStackLayout Spacing="4">
             <Label Text="ТАҲЛИЛИ АГРОНОМӢ" FontSize="10" FontAttributes="Bold" CharacterSpacing="1.2" TextColor="#236b50" />
             <Label Text="Зироатҳо" FontSize="20" FontAttributes="Bold" TextColor="#18352c" />
-            <Label Text="Меъёрҳои сатҳи об ва шӯршавӣ барои зироатҳои кишоварзӣ." FontSize="12" TextColor="#718078" />
+            <Label Text="Сабти зироат, тобоварӣ ба шӯрӣ (EC dS/m) ва маълумоти иловагӣ." FontSize="12" TextColor="#718078" />
         </VerticalStackLayout>
 
         <Border BackgroundColor="White" Stroke="#e3ebe6" StrokeThickness="1" Padding="18">
@@ -15,46 +15,59 @@
                 <RoundRectangle CornerRadius="16" />
             </Border.StrokeShape>
             <VerticalStackLayout Spacing="12">
-                <Label Text="Иловаи зироат / қитъа" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
+                <Label Text="Иловаи зироат" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
 
-                <Grid x:Name="CropFormGrid" ColumnDefinitions="*,*" ColumnSpacing="14" RowSpacing="14">
+                <Grid x:Name="CropFormGrid"
+                      ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
                     <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="6">
                         <Label Text="Номи зироат *" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="CropNameEntry" Placeholder="Масалан: Пахта" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Entry x:Name="CropNameEntry"
+                                   Placeholder="Масалан: Пахта"
+                                   PlaceholderColor="#8fa096"
+                                   BackgroundColor="Transparent"
+                                   FontSize="13"
+                                   TextColor="#18352c"
+                                   VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6">
-                        <Label Text="Масоҳат (га)" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Label Text="Тобоварӣ ба шӯрӣ EC (dS/m)" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="CropAreaEntry" Placeholder="12.5" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Entry x:Name="CropSaltToleranceEntry"
+                                   Placeholder="4.0"
+                                   PlaceholderColor="#8fa096"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="Transparent"
+                                   FontSize="13"
+                                   TextColor="#18352c"
+                                   VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="6">
-                        <Label Text="Чуқурии бехатари об (м)" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
+                        <Label Text="Маълумот дар бораи зироат" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,6" MinimumHeightRequest="76">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="CropSafeDepthEntry" Placeholder="2.00" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
-                        </Border>
-                    </VerticalStackLayout>
-
-                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6">
-                        <Label Text="Ҳолати зироат" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10" />
-                            </Border.StrokeShape>
-                            <Entry x:Name="CropStatusEntry" Placeholder="Хуб / Мӯътадил" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Editor x:Name="CropInfoEditor"
+                                    Placeholder="Навъ, давраи нашъунамо, эзоҳ..."
+                                    PlaceholderColor="#8fa096"
+                                    BackgroundColor="Transparent"
+                                    FontSize="13"
+                                    TextColor="#18352c"
+                                    AutoSize="TextChanges" />
                         </Border>
                     </VerticalStackLayout>
 
@@ -116,12 +129,12 @@
             </VerticalStackLayout>
         </Border>
 
-        <Border BackgroundColor="White" Stroke="#e3ebe6" StrokeThickness="1" Padding="18">
+        <Border x:Name="LastCropCard" IsVisible="False" BackgroundColor="White" Stroke="#e3ebe6" StrokeThickness="1" Padding="18">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="16" />
             </Border.StrokeShape>
             <VerticalStackLayout Spacing="8">
-                <Label Text="Рӯйхати зироатҳо" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
+                <Label Text="Сабти охирин (дар база нигоҳ дошта шуд)" FontSize="14" FontAttributes="Bold" TextColor="#18352c" />
                 <VerticalStackLayout x:Name="RowsContainer" Spacing="0" />
             </VerticalStackLayout>
         </Border>

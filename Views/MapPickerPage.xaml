@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Melaratsiya.Views.MapPickerPage"
+             Title="Интихоби нуқта дар харита"
+             BackgroundColor="#f4f6f5">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Padding="14" RowSpacing="10">
+
+        <Border Grid.Row="0" BackgroundColor="White" Stroke="#d9e2dc" StrokeThickness="1" Padding="12">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                <VerticalStackLayout Grid.Column="0" Spacing="2" VerticalOptions="Center">
+                    <Label Text="Нуқтаи интихобшуда" FontSize="12" TextColor="#5c6b63" />
+                    <Label x:Name="SelectedCoordsLabel"
+                           Text="📍 38.559800, 68.787000"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="#14211b" />
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1"
+                        Text="📍 Ҷои ман"
+                        BackgroundColor="#e6efe9"
+                        TextColor="#174b3b"
+                        CornerRadius="10"
+                        Padding="12,8"
+                        Clicked="OnUseMyLocationClicked" />
+            </Grid>
+        </Border>
+
+        <!-- Только 2 режима: Харита / Спутник -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="MapModeBtn"
+                    Grid.Column="0"
+                    Text="Харита"
+                    CornerRadius="10"
+                    Clicked="OnMapModeClicked" />
+            <Button x:Name="SatModeBtn"
+                    Grid.Column="1"
+                    Text="Спутник"
+                    CornerRadius="10"
+                    Clicked="OnSatModeClicked" />
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Border Grid.Column="0" BackgroundColor="White" Stroke="#cbd5cf" StrokeThickness="1" Padding="6,2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Entry x:Name="LatEntry"
+                       Placeholder="Latitude"
+                       Keyboard="Numeric"
+                       Completed="OnManualCoordsChanged"
+                       Unfocused="OnManualCoordsChanged" />
+            </Border>
+
+            <Border Grid.Column="1" BackgroundColor="White" Stroke="#cbd5cf" StrokeThickness="1" Padding="6,2">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <Entry x:Name="LonEntry"
+                       Placeholder="Longitude"
+                       Keyboard="Numeric"
+                       Completed="OnManualCoordsChanged"
+                       Unfocused="OnManualCoordsChanged" />
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3" BackgroundColor="#cfd6d0" Stroke="#cbd5cf" StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+            <WebView x:Name="MapWebView"
+                     Navigating="OnMapNavigating" />
+        </Border>
+
+        <Label Grid.Row="4"
+               Text="Барои интихоб ба харита пахш кунед. Реҷаҳо: Харита ва Спутник."
+               FontSize="12"
+               TextColor="#4b5a52" />
+
+        <Grid Grid.Row="5" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    Text="Бекор"
+                    BackgroundColor="#eef2ef"
+                    TextColor="#1c2b24"
+                    HeightRequest="46"
+                    CornerRadius="12"
+                    Clicked="OnCancelClicked" />
+
+            <Button Grid.Column="1"
+                    Text="✓ Тасдиқ"
+                    BackgroundColor="#174b3b"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="46"
+                    CornerRadius="12"
+                    Clicked="OnConfirmClicked" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

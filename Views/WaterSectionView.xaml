@@ -25,51 +25,55 @@
                     </Border>
                 </Grid>
 
-                <Grid x:Name="WaterFormGrid" ColumnDefinitions="*,*" ColumnSpacing="14" RowSpacing="14">
+                <Grid x:Name="WaterFormGrid"
+                      ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      ColumnSpacing="14"
+                      RowSpacing="14">
                     <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="6">
                         <Label Text="Рақами чоҳ *" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="WellEntry" Placeholder="ЧМ-01" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Entry x:Name="WellEntry" Placeholder="ЧМ-01" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6">
                         <Label Text="Ноҳия / хоҷагӣ" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="DistrictEntry" Placeholder="Вахш" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Entry x:Name="DistrictEntry" Placeholder="Вахш" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="6">
                         <Label Text="Чуқурии об (м) *" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="DepthEntry" Placeholder="2.40" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Entry x:Name="DepthEntry" Placeholder="2.40" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="6">
                         <Label Text="Шӯршавӣ EC (dS/m)" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="SalinityEntry" Placeholder="1.80" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Entry x:Name="SalinityEntry" Placeholder="1.80" PlaceholderColor="#8fa096" Keyboard="Numeric" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
                         <Label Text="Зироат барои таҳлили агрономӣ" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
                         <Label Text="Зироатро интихоб кунед (ихтиёрӣ)" FontSize="12" TextColor="#718078" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
@@ -77,17 +81,18 @@
                                     Title="Интихоб кунед..."
                                     BackgroundColor="Transparent"
                                     FontSize="13"
-                                    TextColor="#18352c" />
+                                    TextColor="#18352c"
+                                    VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
                         <Label Text="Эзоҳ" FontSize="12" FontAttributes="Bold" TextColor="#43574d" />
-                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,2">
+                        <Border BackgroundColor="White" Stroke="#dce6e0" StrokeThickness="1" Padding="10,4" MinimumHeightRequest="44">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="10" />
                             </Border.StrokeShape>
-                            <Entry x:Name="WaterNoteEntry" Placeholder="Масалан: баъди обёрӣ" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" />
+                            <Entry x:Name="WaterNoteEntry" Placeholder="Масалан: баъди обёрӣ" PlaceholderColor="#8fa096" BackgroundColor="Transparent" FontSize="13" TextColor="#18352c" VerticalOptions="Center" />
                         </Border>
                     </VerticalStackLayout>
                 </Grid>
@@ -98,7 +103,7 @@
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" VerticalOptions="Center">
                             <Label x:Name="WaterLocationCoordsLabel"
                                    Text="Координатаҳо гирифта нашудаанд"
                                    FontSize="12"
@@ -106,7 +111,17 @@
                                    VerticalOptions="Center"
                                    LineBreakMode="TailTruncation" />
                             <Button Grid.Column="1"
-                                    Text="📍 Гирифтани ҷой"
+                                    Text="🗺 Харита"
+                                    BackgroundColor="#e9f4ed"
+                                    TextColor="#174b3b"
+                                    FontAttributes="Bold"
+                                    FontSize="11"
+                                    CornerRadius="8"
+                                    HeightRequest="34"
+                                    Padding="10,0"
+                                    Clicked="OnPickOnMapClicked" />
+                            <Button Grid.Column="2"
+                                    Text="📍 GPS"
                                     BackgroundColor="#edf3ef"
                                     TextColor="#174b3b"
                                     FontAttributes="Bold"

@@ -16,7 +16,7 @@
                                  HorizontalOptions="Center"
                                  WidthRequest="1180">
 
-                <Border StrokeThickness="0" Padding="28,25,28,30">
+                <Border StrokeThickness="0" Padding="0">
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.35">
                             <GradientStop Color="#123f32" Offset="0.0" />
@@ -24,14 +24,31 @@
                         </LinearGradientBrush>
                     </Border.Background>
 
-                    <VerticalStackLayout Spacing="26">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="15" VerticalOptions="Center">
-                            <HorizontalStackLayout Grid.Column="0" Spacing="13" VerticalOptions="Center">
+                    <Grid Padding="28,25,28,30">
+                        <Ellipse WidthRequest="280" HeightRequest="280"
+                                 Stroke="#3d8f6e" StrokeThickness="26" Opacity="0.32"
+                                 HorizontalOptions="End" VerticalOptions="Start"
+                                 Margin="0,-105,-90,0" InputTransparent="True" />
+                        <Ellipse WidthRequest="195" HeightRequest="195"
+                                 Stroke="#53a685" StrokeThickness="18" Opacity="0.25"
+                                 HorizontalOptions="End" VerticalOptions="Start"
+                                 Margin="0,-60,-48,0" InputTransparent="True" />
+
+                        <VerticalStackLayout Spacing="26">
+                            <HorizontalStackLayout Spacing="13" VerticalOptions="Center">
                                 <Border BackgroundColor="#2e7e5e" StrokeThickness="0" WidthRequest="45" HeightRequest="45">
                                     <Border.StrokeShape>
                                         <RoundRectangle CornerRadius="14" />
                                     </Border.StrokeShape>
-                                    <Label Text="🌱" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    <Path Data="M12,21 C12,15 15,11 20,9 C20,14 17,18 12,21 Z M12,18 C11,13 8,10 4,9 C5,14 8,17 12,18 Z"
+                                          Stroke="White"
+                                          StrokeThickness="1.8"
+                                          StrokeLineCap="Round"
+                                          StrokeLineJoin="Round"
+                                          WidthRequest="22"
+                                          HeightRequest="22"
+                                          HorizontalOptions="Center"
+                                          VerticalOptions="Center" />
                                 </Border>
                                 <VerticalStackLayout Spacing="3" VerticalOptions="Center">
                                     <Label Text="SoilMonitoring" FontSize="19" FontAttributes="Bold" TextColor="White" />
@@ -39,20 +56,15 @@
                                 </VerticalStackLayout>
                             </HorizontalStackLayout>
 
-                            <Border Grid.Column="1" BackgroundColor="#2b7759" StrokeThickness="0" Padding="12,8" VerticalOptions="Center">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="30" />
-                                </Border.StrokeShape>
-                                <Label Text="● Офлайн · Маълумот дар телефон" FontSize="11" TextColor="White" />
-                            </Border>
-                        </Grid>
-
-                        <VerticalStackLayout Spacing="6">
-                            <Label Text="СИСТЕМАИ МОНИТОРИНГ" FontSize="10" CharacterSpacing="1.2" TextColor="#c5dfd0" />
-                            <Label Text="Назорати замин ва об" FontSize="26" FontAttributes="Bold" TextColor="White" />
-                            <Label Text="Мониторинги обҳои зеризаминӣ ва баҳисобгирии заҳкашҳо дар як барномаи ягона." FontSize="13" LineHeight="1.5" MaximumWidthRequest="580" HorizontalOptions="Start" TextColor="#d5e7dc" />
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="СИСТЕМАИ МОНИТОРИНГ" FontSize="10" CharacterSpacing="1.2" TextColor="#c5dfd0" />
+                                <Label Text="Назорати замин ва об" FontSize="26" FontAttributes="Bold" TextColor="White" />
+                                <Label Text="Мониторинги обҳои зеризаминӣ ва баҳисобгирии заҳкашҳо дар як барномаи ягона."
+                                       FontSize="13" LineHeight="1.5" MaximumWidthRequest="580"
+                                       HorizontalOptions="Start" TextColor="#d5e7dc" />
+                            </VerticalStackLayout>
                         </VerticalStackLayout>
-                    </VerticalStackLayout>
+                    </Grid>
                 </Border>
 
                 <VerticalStackLayout Spacing="16" Padding="26,20,26,40">
@@ -128,15 +140,25 @@
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="16" />
                                 </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnWaterCardTapped" />
+                                </Border.GestureRecognizers>
                                 <HorizontalStackLayout Spacing="13" VerticalOptions="Center">
                                     <Border BackgroundColor="#e9f4ed" StrokeThickness="0" WidthRequest="43" HeightRequest="43">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="13" />
                                         </Border.StrokeShape>
-                                        <Label Text="💧" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Path Data="M12,3 C12,3 6,10.2 6,14.5 C6,17.8 8.7,20.5 12,20.5 C15.3,20.5 18,17.8 18,14.5 C18,10.2 12,3 12,3 Z"
+                                              Stroke="#174b3b"
+                                              StrokeThickness="2"
+                                              StrokeLineJoin="Round"
+                                              WidthRequest="20"
+                                              HeightRequest="20"
+                                              HorizontalOptions="Center"
+                                              VerticalOptions="Center" />
                                     </Border>
                                     <VerticalStackLayout Spacing="1" VerticalOptions="Center">
-                                        <Label x:Name="WaterCountLabel" Text="12" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
+                                        <Label x:Name="WaterCountLabel" Text="0" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
                                         <Label Text="Ченкунии об" FontSize="11" TextColor="#718078" />
                                     </VerticalStackLayout>
                                 </HorizontalStackLayout>
@@ -146,15 +168,25 @@
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="16" />
                                 </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnDrainsCardTapped" />
+                                </Border.GestureRecognizers>
                                 <HorizontalStackLayout Spacing="13" VerticalOptions="Center">
                                     <Border BackgroundColor="#e9f4ed" StrokeThickness="0" WidthRequest="43" HeightRequest="43">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="13" />
                                         </Border.StrokeShape>
-                                        <Label Text="〰️" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Path Data="M3,9 C5.5,6.5 8.5,6.5 11,9 C13.5,11.5 16.5,11.5 19,9 M3,15 C5.5,12.5 8.5,12.5 11,15 C13.5,17.5 16.5,17.5 19,15"
+                                              Stroke="#174b3b"
+                                              StrokeThickness="2"
+                                              StrokeLineCap="Round"
+                                              WidthRequest="20"
+                                              HeightRequest="20"
+                                              HorizontalOptions="Center"
+                                              VerticalOptions="Center" />
                                     </Border>
                                     <VerticalStackLayout Spacing="1" VerticalOptions="Center">
-                                        <Label x:Name="DrainsCountLabel" Text="8" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
+                                        <Label x:Name="DrainsCountLabel" Text="0" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
                                         <Label Text="Заҳкашҳо" FontSize="11" TextColor="#718078" />
                                     </VerticalStackLayout>
                                 </HorizontalStackLayout>
@@ -164,15 +196,25 @@
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="16" />
                                 </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnCropsCardTapped" />
+                                </Border.GestureRecognizers>
                                 <HorizontalStackLayout Spacing="13" VerticalOptions="Center">
                                     <Border BackgroundColor="#e9f4ed" StrokeThickness="0" WidthRequest="43" HeightRequest="43">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="13" />
                                         </Border.StrokeShape>
-                                        <Label Text="🌾" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Path Data="M12,21 L12,5 M12,17 L7,14 M12,13 L7,10 M12,9 L8,6.5 M12,17 L17,14 M12,13 L17,10 M12,9 L16,6.5"
+                                              Stroke="#174b3b"
+                                              StrokeThickness="2"
+                                              StrokeLineCap="Round"
+                                              WidthRequest="20"
+                                              HeightRequest="20"
+                                              HorizontalOptions="Center"
+                                              VerticalOptions="Center" />
                                     </Border>
                                     <VerticalStackLayout Spacing="1" VerticalOptions="Center">
-                                        <Label x:Name="CropsCountLabel" Text="3" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
+                                        <Label x:Name="CropsCountLabel" Text="0" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
                                         <Label Text="Зироатҳо" FontSize="11" TextColor="#718078" />
                                     </VerticalStackLayout>
                                 </HorizontalStackLayout>
@@ -187,11 +229,19 @@
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="13" />
                                         </Border.StrokeShape>
-                                        <Label Text="✓" FontSize="20" FontAttributes="Bold" TextColor="#174b3b" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Path Data="M5,12.5 L10,17.5 L19.5,7"
+                                              Stroke="#174b3b"
+                                              StrokeThickness="2.2"
+                                              StrokeLineCap="Round"
+                                              StrokeLineJoin="Round"
+                                              WidthRequest="20"
+                                              HeightRequest="20"
+                                              HorizontalOptions="Center"
+                                              VerticalOptions="Center" />
                                     </Border>
                                     <VerticalStackLayout Spacing="1" VerticalOptions="Center">
-                                        <Label Text="92%" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
-                                        <Label Text="Маълумоти пурра" FontSize="11" TextColor="#718078" />
+                                        <Label x:Name="TotalCountLabel" Text="0" FontSize="23" FontAttributes="Bold" TextColor="#18352c" />
+                                        <Label Text="Ҳамаги сабтҳо" FontSize="11" TextColor="#718078" />
                                     </VerticalStackLayout>
                                 </HorizontalStackLayout>
                             </Border>
@@ -204,56 +254,7 @@
                                 </Border.StrokeShape>
                                 <VerticalStackLayout Spacing="0">
                                     <Label Text="Маълумоти охирин" FontSize="14" FontAttributes="Bold" TextColor="#18352c" Margin="0,0,0,10" />
-                                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
-                                        <Label Grid.Column="0" VerticalOptions="Center">
-                                            <Label.FormattedText>
-                                                <FormattedString>
-                                                    <Span Text="ЧМ-04" FontAttributes="Bold" FontSize="12" TextColor="#18352c" />
-                                                    <Span Text=" · Чуқурии об 2.40 м" FontSize="12" TextColor="#18352c" />
-                                                </FormattedString>
-                                            </Label.FormattedText>
-                                        </Label>
-                                        <Border Grid.Column="1" BackgroundColor="#e8f4ec" StrokeThickness="0" Padding="8,5">
-                                            <Border.StrokeShape>
-                                                <RoundRectangle CornerRadius="20" />
-                                            </Border.StrokeShape>
-                                            <Label Text="Имрӯз" FontSize="10" TextColor="#27704f" />
-                                        </Border>
-                                    </Grid>
-                                    <BoxView HeightRequest="1" BackgroundColor="#e3ebe6" />
-                                    <Grid ColumnDefinitions="*,Auto" Padding="0,12">
-                                        <Label Grid.Column="0" VerticalOptions="Center">
-                                            <Label.FormattedText>
-                                                <FormattedString>
-                                                    <Span Text="З-08" FontAttributes="Bold" FontSize="12" TextColor="#18352c" />
-                                                    <Span Text=" · Заҳкаши кушода" FontSize="12" TextColor="#18352c" />
-                                                </FormattedString>
-                                            </Label.FormattedText>
-                                        </Label>
-                                        <Border Grid.Column="1" BackgroundColor="#fff2df" StrokeThickness="0" Padding="8,5">
-                                            <Border.StrokeShape>
-                                                <RoundRectangle CornerRadius="20" />
-                                            </Border.StrokeShape>
-                                            <Label Text="Санҷиш лозим" FontSize="10" TextColor="#9b641c" />
-                                        </Border>
-                                    </Grid>
-                                    <BoxView HeightRequest="1" BackgroundColor="#e3ebe6" />
-                                    <Grid ColumnDefinitions="*,Auto" Padding="0,12,0,0">
-                                        <Label Grid.Column="0" VerticalOptions="Center">
-                                            <Label.FormattedText>
-                                                <FormattedString>
-                                                    <Span Text="ЧМ-02" FontAttributes="Bold" FontSize="12" TextColor="#18352c" />
-                                                    <Span Text=" · Чуқурии об 3.10 м" FontSize="12" TextColor="#18352c" />
-                                                </FormattedString>
-                                            </Label.FormattedText>
-                                        </Label>
-                                        <Border Grid.Column="1" BackgroundColor="#e8f4ec" StrokeThickness="0" Padding="8,5">
-                                            <Border.StrokeShape>
-                                                <RoundRectangle CornerRadius="20" />
-                                            </Border.StrokeShape>
-                                            <Label Text="Дирӯз" FontSize="10" TextColor="#27704f" />
-                                        </Border>
-                                    </Grid>
+                                    <VerticalStackLayout x:Name="RecentItemsContainer" Spacing="0" />
                                 </VerticalStackLayout>
                             </Border>
 
@@ -267,7 +268,7 @@
                                     <Button Text="＋ Иловаи заҳкаш" BackgroundColor="#edf3ef" TextColor="#174b3b" FontAttributes="Bold" FontSize="12" CornerRadius="10" HeightRequest="40" Clicked="OnTabDrainsTapped" />
                                     <VerticalStackLayout Spacing="4" Margin="0,12,0,0">
                                         <Label Text="ҲОЛАТИ БАРНОМА" FontSize="10" FontAttributes="Bold" CharacterSpacing="1" TextColor="#236b50" />
-                                        <Label Text="Барнома бе интернет кор мекунад. Маълумот дар ҳамин дастгоҳ нигоҳ дошта мешавад." FontSize="12" LineHeight="1.6" TextColor="#596b62" />
+                                        <Label Text="Маълумот дар базаи маҳаллии SQLite дар ҳамин дастгоҳ нигоҳ дошта мешавад." FontSize="12" LineHeight="1.6" TextColor="#596b62" />
                                     </VerticalStackLayout>
                                 </VerticalStackLayout>
                             </Border>
@@ -308,7 +309,7 @@
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnTabWaterTapped" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Label x:Name="BotIconWater" Text="💧" FontSize="18" HorizontalOptions="Center" TextColor="#78867e" />
+                    <Label x:Name="BotIconWater" Text="◉" FontSize="18" HorizontalOptions="Center" TextColor="#78867e" />
                     <Label x:Name="BotLblWater" Text="Об" FontSize="9" HorizontalOptions="Center" TextColor="#78867e" />
                 </VerticalStackLayout>
 
@@ -316,7 +317,7 @@
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnTabDrainsTapped" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Label x:Name="BotIconDrains" Text="〰" FontSize="18" HorizontalOptions="Center" TextColor="#78867e" />
+                    <Label x:Name="BotIconDrains" Text="▤" FontSize="18" HorizontalOptions="Center" TextColor="#78867e" />
                     <Label x:Name="BotLblDrains" Text="Заҳкаш" FontSize="9" HorizontalOptions="Center" TextColor="#78867e" />
                 </VerticalStackLayout>
 
@@ -324,7 +325,7 @@
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnTabCropsTapped" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Label x:Name="BotIconCrops" Text="🌾" FontSize="18" HorizontalOptions="Center" TextColor="#78867e" />
+                    <Label x:Name="BotIconCrops" Text="❖" FontSize="18" HorizontalOptions="Center" TextColor="#78867e" />
                     <Label x:Name="BotLblCrops" Text="Зироат" FontSize="9" HorizontalOptions="Center" TextColor="#78867e" />
                 </VerticalStackLayout>
 

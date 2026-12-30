@@ -82,28 +82,39 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Data\" />
-	  <Folder Include="PageModels\" />
-	  <Folder Include="Pages\Controls\" />
-	  <Folder Include="Resources\images\" />
+		<Folder Include="Data\" />
+		<Folder Include="PageModels\" />
+		<Folder Include="Pages\Controls\" />
+		<Folder Include="Resources\images\" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Views\CropsSectionView.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Views\DrainsSectionView.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Views\HomePage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Views\ReportsSectionView.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
-	  <MauiXaml Update="Views\WaterSectionView.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
+		<MauiXaml Update="Views\CropsSectionView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\DrainsSectionView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\HomePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\MapPickerPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\ReportsSectionView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="Views\WaterSectionView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 	</ItemGroup>
-	
+
+	<ItemGroup>
+		<EditorConfigFiles Remove="D:\visalstudioproj\Melaratsiya\.editorconfig" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="D:\visalstudioproj\Melaratsiya\.editorconfig" />
+	</ItemGroup>
+
 </Project>
